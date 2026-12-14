@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Games Stores – Cartes cadeaux gaming en Tunisie</title>
+<meta name="description" content="Cartes PSN, diamants Free Fire, cartes Twitch et plus, au meilleur prix en Tunisie. Commande par Messenger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07061a; --panel:#110f2e; --panel2:#18154a; --line:#2c2770;
+    --text:#ecebff; --muted:#a29fd0; --pink:#ff3df2; --cyan:#3ee8ff; --violet:#8b5cff;
+    --ok:#2ee59d; --warn:#ffcc4d; --danger:#ff5470;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;
+    background-image:radial-gradient(circle at 15% 0%,rgba(139,92,255,.28),transparent 45%),
+                     radial-gradient(circle at 90% 10%,rgba(62,232,255,.18),transparent 40%),
+                     radial-gradient(circle at 50% 100%,rgba(255,61,242,.15),transparent 50%);
+    background-attachment:fixed}
+  a{color:inherit}
+  .wrap{max-width:1150px;margin:0 auto;padding:0 18px}
+
+  header{padding:22px 0 10px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{font-family:Orbitron,sans-serif;font-weight:900;font-size:22px;letter-spacing:1px;
+    background:linear-gradient(90deg,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .fb{white-space:nowrap;font-size:14px;text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:999px;color:var(--muted)}
+  .fb:hover{color:var(--text);border-color:var(--violet)}
+
+  .hero{text-align:center;padding:46px 0 26px}
+  .hero h1{font-family:Orbitron,sans-serif;font-size:clamp(28px,6vw,52px);line-height:1.1;
+    text-shadow:0 0 24px rgba(139,92,255,.7)}
+  .hero h1 span{color:var(--cyan)}
+  .hero p{color:var(--muted);margin-top:12px;font-size:17px}
+  .promo{display:inline-block;margin-top:22px;padding:12px 22px;border-radius:14px;font-weight:600;
+    background:linear-gradient(90deg,rgba(255,61,242,.2),rgba(62,232,255,.2));border:1px solid rgba(255,61,242,.55);
+    box-shadow:0 0 22px rgba(255,61,242,.25)}
+  .steps{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:14px;color:var(--muted)}
+  .step b{color:var(--text)}
+
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:26px 0 22px}
+  .tab{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+    padding:10px 18px;border-radius:999px;font:600 14px Poppins,sans-serif;transition:.2s}
+  .tab:hover{color:var(--text)}
+  .tab.on{color:#fff;border-color:transparent;background:linear-gradient(90deg,var(--violet),var(--pink));box-shadow:0 0 18px rgba(139,92,255,.5)}
+
+  .section-title{font-family:Orbitron,sans-serif;font-size:20px;margin:30px 0 14px;display:flex;align-items:center;gap:10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;
+    overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;position:relative}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(139,92,255,.35);border-color:var(--violet)}
+  .thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:54px;position:relative}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb .amt{position:absolute;bottom:10px;right:12px;font:900 18px Orbitron,sans-serif;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+  .badge{position:absolute;top:10px;left:10px;background:var(--warn);color:#1a1300;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px}
+  .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .name{font-weight:600;font-size:15px;line-height:1.3}
+  .desc{color:var(--muted);font-size:13px;flex:1}
+  .row{display:flex;align-items:center;justify-content:space-between;margin-top:8px;gap:8px}
+  .price{font:900 20px Orbitron,sans-serif;color:var(--cyan)}
+  .buy{cursor:pointer;border:0;border-radius:12px;padding:10px 16px;font:700 14px Poppins,sans-serif;color:#fff;
+    background:linear-gradient(90deg,#0a84ff,#a033ff);box-shadow:0 0 14px rgba(10,132,255,.45);white-space:nowrap}
+  .buy:hover{filter:brightness(1.15)}
+
+  footer{margin:60px 0 30px;text-align:center;color:var(--muted);font-size:13px}
+  .msg-cta{display:inline-block;margin-top:14px;text-decoration:none;font-weight:700;color:#fff;padding:12px 22px;border-radius:14px;
+    background:linear-gradient(90deg,#0a84ff,#a033ff)}
+
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#1d1a52;border:1px solid var(--violet);
+    padding:12px 18px;border-radius:12px;max-width:92vw;font-size:14px;transition:.3s;z-index:60}
+  #toast.show{transform:translateX(-50%) translateY(0)}
+  .empty{color:var(--muted);text-align:center;padding:40px}
+
+  /* ---------- admin ---------- */
+  #adminBtn{display:none;position:fixed;right:18px;bottom:18px;z-index:50;cursor:pointer;border:0;border-radius:999px;padding:12px 18px;
+    font:700 14px Poppins,sans-serif;color:#1a1300;background:var(--warn);box-shadow:0 0 18px rgba(255,204,77,.5)}
+  #admin{display:none;position:fixed;inset:0;z-index:70;background:rgba(3,2,15,.82);backdrop-filter:blur(4px);overflow:auto}
+  #admin.open{display:block}
+  .apanel{max-width:1100px;margin:30px auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .ahead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .ahead h2{font-family:Orbitron,sans-serif;font-size:20px}
+  .abox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:16px}
+  .abox h3{font-size:15px;margin-bottom:10px}
+  .abox label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+  .abox input,.abox select,.abox textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);
+    border-radius:8px;padding:8px 10px;font:14px Poppins,sans-serif}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .help{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;color:var(--muted);font-weight:500;padding:6px 4px;border-bottom:1px solid var(--line)}
+  td{padding:5px 4px;border-bottom:1px solid #1c1946;vertical-align:middle}
+  td input,td select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px 7px;font:13px Poppins,sans-serif}
+  td.p input{width:80px}
+  .btn{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:9px 14px;font:600 13px Poppins,sans-serif}
+  .btn.primary{background:linear-gradient(90deg,var(--violet),var(--pink));border:0}
+  .btn.ok{background:var(--ok);color:#00261a;border:0}
+  .btn.del{background:transparent;border-color:var(--danger);color:var(--danger);padding:5px 9px}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+  #saveStatus{font-size:13px}
+  .tablewrap{overflow-x:auto}
+  @media (max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:10px}.thumb{height:100px;font-size:42px}.name{font-size:13px}.price{font-size:16px}.buy{padding:9px 10px;font-size:13px}.row{flex-direction:column;align-items:stretch}.logo{font-size:18px}.two{grid-template-columns:1fr}.apanel{margin:0;border-radius:0}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="top">
+    <div class="logo" id="storeName">NIGHT GAMES STORES</div>
+    <a class="fb" id="fbLink" href="#" target="_blank" rel="noopener">Page Facebook ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Tes cartes gaming,<br><span>livrées rapidement</span></h1>
+    <p id="tagline">Cartes cadeaux gaming au meilleur prix en Tunisie 🇹🇳</p>
+    <div class="promo" id="promo">🔥 PROMO : -15 DT pour nos 5 premiers clients !</div>
+    <div class="steps">
+      <div class="step">1️⃣ <b>Choisis</b> ta carte</div>
+      <div class="step">2️⃣ Clique <b>Acheter</b></div>
+      <div class="step">3️⃣ On finalise sur <b>Messenger</b></div>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs"></nav>
+  <div id="catalog"></div>
+
+  <footer>
+    <div>Une question ? Écris-nous directement :</div>
+    <a class="msg-cta" id="footerMsg" href="#" target="_blank" rel="noopener">💬 Ouvrir Messenger</a>
+    <p style="margin-top:22px">© <span id="year"></span> <span id="footName">Night Games Stores</span> · Paiement et livraison du code via Messenger.<br>
+    Les marques citées appartiennent à leurs propriétaires respectifs. Boutique indépendante.</p>
+  </footer>
+</main>
+
+<div id="toast"></div>
+<button id="adminBtn" title="Admin">⚙️ Admin</button>
+
+<!-- ===================== ADMIN PANEL ===================== -->
+<div id="admin">
+  <div class="apanel">
+    <div class="ahead">
+      <h2>⚙️ Panneau admin</h2>
+      <button class="btn" id="closeAdmin">✕ Fermer</button>
+    </div>
+
+    <div class="abox">
+      <h3>🔑 Connexion GitHub (pour publier les changements)</h3>
+      <div class="two">
+        <div><label>Dépôt GitHub (propriétaire/nom)</label><input id="ghRepo" placeholder="ouniselma20-gif/night-games-store"></div>
+        <div><label>Jeton GitHub (token)</label><input id="ghToken" type="password" placeholder="github_pat_..."></div>
+      </div>
+      <div class="help">Le jeton reste seulement dans <b>ce navigateur</b>. Crée-le sur GitHub → Settings → Developer settings → Fine-grained tokens, accès <b>uniquement</b> à ce dépôt, permission <b>Contents : Read and write</b>.</div>
+    </div>
+
+    <div class="abox">
+      <h3>🏪 Infos de la boutique</h3>
+      <div class="two">
+        <div><label>Nom</label><input id="sName"></div>
+        <div><label>Lien Messenger</label><input id="sMsg"></div>
+        <div><label>Slogan</label><input id="sTag"></div>
+        <div><label>Texte promo</label><input id="sPromo"></div>
+      </div>
+    </div>
+
+    <div class="abox">
+      <h3>🛒 Produits</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Catégorie</th><th>Nom</th><th>Prix (DT)</th><th>Description</th><th>Image (lien)</th><th>Badge</th><th></th></tr></thead>
+          <tbody id="ptable"></tbody>
+        </table>
+      </div>
+      <div class="bar">
+        <button class="btn" id="addProd">➕ Ajouter un produit</button>
+        <button class="btn" id="bulkPrice">± Changer tous les prix d'une catégorie</button>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button class="btn ok" id="saveGit">💾 Publier sur le site (GitHub)</button>
+      <button class="btn" id="exportJson">⬇️ Télécharger products.json</button>
+      <span id="saveStatus"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CAT_STYLE = {
+    "PlayStation PSN": { icon: "🎮", bg: "linear-gradient(135deg,#0b2a8f,#1e6bff 60%,#3ee8ff)" },
+    "Free Fire":       { icon: "💎", bg: "linear-gradient(135deg,#7a1d00,#ff6a00 55%,#ffcc4d)" },
+    "Twitch":          { icon: "📺", bg: "linear-gradient(135deg,#2a0b5e,#7b2cff 60%,#c08bff)" },
+    "Streaming":       { icon: "🎬", bg: "linear-gradient(135deg,#4a0018,#e50914 60%,#ff7a59)" },
+    "Comptes PS5":     { icon: "🕹️", bg: "linear-gradient(135deg,#3b0a5c,#ff3df2 55%,#ffb86b)" }
+  };
+  const DEFAULT_STYLE = { icon: "🎁", bg: "linear-gradient(135deg,#1b1460,#8b5cff 60%,#ff3df2)" };
+
+  let data = { settings: {}, products: [] };
+  let activeCat = "Tout";
+
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const store = {
+    get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+    set(k,v){ try { localStorage.setItem(k,v); } catch(e){} },
+    del(k){ try { localStorage.removeItem(k); } catch(e){} }
+  };
+
+  function toast(msg, ms = 3500){
+    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), ms);
+  }
+
+  async function load(){
+    try {
+      const r = await fetch("products.json?v=" + Date.now(), { cache: "no-store" });
+      data = await r.json();
+    } catch(e){
+      $("#catalog").innerHTML = '<p class="empty">Impossible de charger les produits.</p>';
+      return;
+    }
+    render();
+  }
+
+  const cats = () => [...new Set(data.products.map(p => p.category))];
+  const amount = name => (name.match(/(\d+\s?(?:€|\$|CHF|Diamants?))/i) || [])[1] || "";
+
+  function render(){
+    const s = data.settings || {};
+    document.title = (s.storeName || "Night Games Stores") + " – Cartes cadeaux gaming en Tunisie";
+    $("#storeName").textContent = (s.storeName || "").toUpperCase();
+    $("#footName").textContent = s.storeName || "";
+    $("#tagline").textContent = s.tagline || "";
+    $("#promo").textContent = s.promo || "";
+    $("#promo").style.display = s.promo ? "" : "none";
+    $("#fbLink").href = s.facebookUrl || "#";
+    $("#footerMsg").href = s.messengerUrl || "#";
+    $("#year").textContent = new Date().getFullYear();
+
+    const list = ["Tout", ...cats()];
+    if (!list.includes(activeCat)) activeCat = "Tout";
+    $("#tabs").innerHTML = list.map(c =>
+      `<button class="tab ${c===activeCat?"on":""}" data-cat="${esc(c)}">${c==="Tout"?"✨":(CAT_STYLE[c]||DEFAULT_STYLE).icon} ${esc(c)}</button>`).join("");
+
+    const shown = activeCat === "Tout" ? cats() : [activeCat];
+    const cur = s.currency || "DT";
+    const html = shown.map(c => {
+      const st = CAT_STYLE[c] || DEFAULT_STYLE;
+      const items = data.products.filter(p => p.category === c);
+      if (!items.length) return "";
+      return `<h2 class="section-title">${st.icon} ${esc(c)}</h2><div class="grid">` + items.map(p => `
+        <article class="card">
+          <div class="thumb" style="background:${st.bg}">
+            ${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : st.icon}
+            ${!p.image && amount(p.name) ? `<span class="amt">${esc(amount(p.name))}</span>` : ""}
+            ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}
+          </div>
+          <div class="body">
+            <div class="name">${esc(p.name)}</div>
+            <div class="desc">${esc(p.desc)}</div>
+            <div class="row">
+              <span class="price">${esc(p.price)} ${esc(cur)}</span>
+              <button class="buy" data-id="${esc(p.id)}">Acheter 💬</button>
+            </div>
+          </div>
+        </article>`).join("") + `</div>`;
+    }).join("");
+    $("#catalog").innerHTML = html || '<p class="empty">Aucun produit pour le moment.</p>';
+  }
+
+  document.addEventListener("click", async e => {
+    const tab = e.target.closest(".tab");
+    if (tab){ activeCat = tab.dataset.cat; render(); return; }
+    const buy = e.target.closest(".buy");
+    if (buy){
+      const p = data.products.find(x => x.id === buy.dataset.id);
+      if (!p) return;
+      const s = data.settings || {};
+      const msg = `Bonjour ${s.storeName || ""} 👋 Je veux commander : ${p.name} – ${p.price} ${s.currency || "DT"}`;
+      let copied = false;
+      try { await navigator.clipboard.writeText(msg); copied = true; } catch(err){}
+      window.open(s.messengerUrl || "#", "_blank", "noopener");
+      toast(copied ? "✅ Message copié ! Colle-le dans Messenger pour commander." : "💬 Écris-nous sur Messenger : " + msg, 5000);
+    }
+  });
+
+  /* =============== HIDDEN ADMIN =============== */
+  // Open the browser console (F12) and type:  hideadmin   (or  hideAdmin()  )
+  function setAdminVisible(v){
+    $("#adminBtn").style.display = v ? "block" : "none";
+    if (v) store.set("ngs_admin", "1"); else store.del("ngs_admin");
+  }
+  function toggleAdmin(){
+    const v = $("#adminBtn").style.display !== "block";
+    setAdminVisible(v);
+    return v ? "✅ Bouton admin affiché (en bas à droite)." : "🙈 Bouton admin caché.";
+  }
+  Object.defineProperty(window, "hideadmin", { get: toggleAdmin, configurable: true });
+  window.hideAdmin = toggleAdmin;
+  if (store.get("ngs_admin") === "1") setAdminVisible(true);
+
+  function guessRepo(){
+    const h = location.hostname;
+    if (h.endsWith(".github.io")){
+      const owner = h.replace(".github.io", "");
+      const seg = location.pathname.split("/").filter(Boolean)[0];
+      return owner + "/" + (seg || h);
+    }
+    return "ouniselma20-gif/night-games-store";
+  }
+
+  function openAdmin(){
+    $("#ghRepo").value = store.get("ngs_repo") || guessRepo();
+    $("#ghToken").value = store.get("ngs_token") || "";
+    const s = data.settings || {};
+    $("#sName").value = s.storeName || ""; $("#sMsg").value = s.messengerUrl || "";
+    $("#sTag").value = s.tagline || "";    $("#sPromo").value = s.promo || "";
+    drawTable();
+    $("#saveStatus").textContent = "";
+    $("#admin").classList.add("open");
+  }
+
+  function drawTable(){
+    const catList = [...new Set([...Object.keys(CAT_STYLE), ...cats()])];
+    $("#ptable").innerHTML = data.products.map((p, i) => `
+      <tr data-i="${i}">
+        <td><input list="catlist" data-k="category" value="${esc(p.category)}"></td>
+        <td><input data-k="name" value="${esc(p.name)}"></td>
+        <td class="p"><input data-k="price" type="number" min="0" step="1" value="${esc(p.price)}"></td>
+        <td><input data-k="desc" value="${esc(p.desc)}"></td>
+        <td><input data-k="image" value="${esc(p.image)}" placeholder="https://..."></td>
+        <td><input data-k="badge" value="${esc(p.badge)}" placeholder="Nouveau"></td>
+        <td><button class="btn del" data-del="${i}">🗑</button></td>
+      </tr>`).join("") +
+      `<datalist id="catlist">${catList.map(c => `<option value="${esc(c)}">`).join("")}</datalist>`;
+  }
+
+  function readForm(){
+    data.settings = Object.assign({}, data.settings, {
+      storeName: $("#sName").value.trim(), messengerUrl: $("#sMsg").value.trim(),
+      tagline: $("#sTag").value.trim(), promo: $("#sPromo").value.trim()
+    });
+    document.querySelectorAll("#ptable tr").forEach(tr => {
+      const p = data.products[+tr.dataset.i]; if (!p) return;
+      tr.querySelectorAll("input[data-k]").forEach(inp => {
+        p[inp.dataset.k] = inp.dataset.k === "price" ? Number(inp.value || 0) : inp.value.trim();
+      });
+    });
+  }
+
+  $("#adminBtn").onclick = openAdmin;
+  $("#closeAdmin").onclick = () => { readForm(); render(); $("#admin").classList.remove("open"); };
+
+  $("#ptable").addEventListener("click", e => {
+    const d = e.target.closest("[data-del]");
+    if (!d) return;
+    readForm();
+    const p = data.products[+d.dataset.del];
+    data.products.splice(+d.dataset.del, 1);
+    drawTable(); render();
+    $("#saveStatus").textContent = `🗑 "${p.name}" supprimé (pas encore publié).`;
+  });
+  $("#ptable").addEventListener("input", () => { readForm(); render(); $("#saveStatus").textContent = "✏️ Modifications non publiées."; });
+
+  $("#addProd").onclick = () => {
+    readForm();
+    data.products.push({ id: "p-" + Date.now().toString(36), category: activeCat !== "Tout" ? activeCat : "PlayStation PSN",
+      name: "Nouveau produit", price: 0, desc: "", image: "", badge: "" });
+    drawTable(); render();
+    const rows = document.querySelectorAll("#ptable tr"); rows[rows.length - 1]?.querySelector('[data-k="name"]')?.select();
+  };
+
+  $("#bulkPrice").onclick = () => {
+    readForm();
+    const box = document.createElement("div");
+    box.className = "abox";
+    box.innerHTML = `<h3>± Changer les prix d'une catégorie</h3>
+      <div class="two"><div><label>Catégorie</label><select id="bpCat">${cats().map(c => `<option>${esc(c)}</option>`).join("")}</select></div>
+      <div><label>Ajouter / retirer (DT, ex : 5 ou -5)</label><input id="bpVal" type="number" step="1" value="0"></div></div>
+      <div class="bar"><button class="btn primary" id="bpGo">Appliquer</button><button class="btn" id="bpX">Annuler</button></div>`;
+    $("#bulkPrice").closest(".abox").after(box);
+    box.querySelector("#bpX").onclick = () => box.remove();
+    box.querySelector("#bpGo").onclick = () => {
+      const c = box.querySelector("#bpCat").value, v = Number(box.querySelector("#bpVal").value || 0);
+      data.products.forEach(p => { if (p.category === c) p.price = Math.max(0, Number(p.price) + v); });
+      box.remove(); drawTable(); render();
+      $("#saveStatus").textContent = `✏️ Prix "${c}" modifiés de ${v > 0 ? "+" : ""}${v} DT (pas encore publiés).`;
+    };
+  };
+
+  $("#exportJson").onclick = () => {
+    readForm();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "products.json"; a.click();
+  };
+
+  const b64 = str => { const bytes = new TextEncoder().encode(str); let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
+
+  $("#saveGit").onclick = async () => {
+    readForm();
+    const repo = $("#ghRepo").value.trim(), token = $("#ghToken").value.trim();
+    const st = $("#saveStatus");
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { st.textContent = "❌ Dépôt invalide (format : propriétaire/nom)."; return; }
+    if (!token) { st.textContent = "❌ Colle ton jeton GitHub d'abord."; return; }
+    store.set("ngs_repo", repo); store.set("ngs_token", token);
+    const api = `https://api.github.com/repos/${repo}/contents/products.json`;
+    const headers = { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" };
+    st.textContent = "⏳ Publication...";
+    try {
+      const cur = await fetch(api + "?t=" + Date.now(), { headers });
+      if (cur.status === 401) throw new Error("jeton refusé (vérifie-le)");
+      const sha = cur.ok ? (await cur.json()).sha : undefined;
+      const res = await fetch(api, { method: "PUT", headers, body: JSON.stringify({
+        message: "Mise à jour des produits depuis le panneau admin",
+        content: b64(JSON.stringify(data, null, 2) + "\n"), sha
+      })});
+      if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.message || ("erreur " + res.status)); }
+      st.textContent = "✅ Publié ! Le site public se met à jour dans 1 à 2 minutes.";
+    } catch(err){
+      st.textContent = "❌ Échec : " + err.message;
+    }
+  };
+
+  load();
+})();
+</script>
+</body>
+</html>

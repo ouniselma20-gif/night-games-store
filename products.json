@@ -1,0 +1,37 @@
+{
+  "settings": {
+    "storeName": "Night Games Stores",
+    "tagline": "Cartes cadeaux gaming au meilleur prix en Tunisie 🇹🇳",
+    "messengerUrl": "https://m.me/61597122965763",
+    "facebookUrl": "https://www.facebook.com/profile.php?id=61597122965763",
+    "promo": "🔥 PROMO : -15 DT pour nos 5 premiers clients !",
+    "currency": "DT"
+  },
+  "products": [
+    { "id": "psn-de-50", "category": "PlayStation PSN", "name": "Carte PSN 50€ – Allemagne", "price": 230, "desc": "Compte PSN région Allemagne 🇩🇪", "image": "", "badge": "" },
+    { "id": "psn-de-100", "category": "PlayStation PSN", "name": "Carte PSN 100€ – Allemagne", "price": 430, "desc": "Compte PSN région Allemagne 🇩🇪", "image": "", "badge": "" },
+    { "id": "psn-it-10", "category": "PlayStation PSN", "name": "Carte PSN 10€ – Italie", "price": 70, "desc": "Compte PSN région Italie 🇮🇹", "image": "", "badge": "" },
+    { "id": "psn-it-20", "category": "PlayStation PSN", "name": "Carte PSN 20€ – Italie", "price": 110, "desc": "Compte PSN région Italie 🇮🇹", "image": "", "badge": "" },
+    { "id": "psn-it-50", "category": "PlayStation PSN", "name": "Carte PSN 50€ – Italie", "price": 230, "desc": "Compte PSN région Italie 🇮🇹", "image": "", "badge": "" },
+    { "id": "psn-it-100", "category": "PlayStation PSN", "name": "Carte PSN 100€ – Italie", "price": 430, "desc": "Compte PSN région Italie 🇮🇹", "image": "", "badge": "" },
+    { "id": "psn-ch-10", "category": "PlayStation PSN", "name": "Carte PSN 10 CHF – Suisse", "price": 80, "desc": "Compte PSN région Suisse 🇨🇭", "image": "", "badge": "" },
+    { "id": "psn-ch-20", "category": "PlayStation PSN", "name": "Carte PSN 20 CHF – Suisse", "price": 130, "desc": "Compte PSN région Suisse 🇨🇭", "image": "", "badge": "" },
+    { "id": "psn-ch-30", "category": "PlayStation PSN", "name": "Carte PSN 30 CHF – Suisse", "price": 180, "desc": "Compte PSN région Suisse 🇨🇭", "image": "", "badge": "" },
+    { "id": "psn-ch-50", "category": "PlayStation PSN", "name": "Carte PSN 50 CHF – Suisse", "price": 280, "desc": "Compte PSN région Suisse 🇨🇭", "image": "", "badge": "" },
+    { "id": "psn-ch-100", "category": "PlayStation PSN", "name": "Carte PSN 100 CHF – Suisse", "price": 530, "desc": "Compte PSN région Suisse 🇨🇭", "image": "", "badge": "" },
+    { "id": "ff-100", "category": "Free Fire", "name": "100 Diamants Free Fire", "price": 34, "desc": "Recharge directe avec ton ID Free Fire", "image": "", "badge": "" },
+    { "id": "ff-210", "category": "Free Fire", "name": "210 Diamants Free Fire", "price": 38, "desc": "Recharge directe avec ton ID Free Fire", "image": "", "badge": "" },
+    { "id": "ff-530", "category": "Free Fire", "name": "530 Diamants Free Fire", "price": 50, "desc": "Recharge directe avec ton ID Free Fire", "image": "", "badge": "" },
+    { "id": "ff-1080", "category": "Free Fire", "name": "1080 Diamants Free Fire", "price": 70, "desc": "Recharge directe avec ton ID Free Fire", "image": "", "badge": "Populaire" },
+    { "id": "ff-2200", "category": "Free Fire", "name": "2200 Diamants Free Fire", "price": 110, "desc": "Recharge directe avec ton ID Free Fire", "image": "", "badge": "" },
+    { "id": "tw-15", "category": "Twitch", "name": "Carte Twitch 15$", "price": 90, "desc": "Code envoyé par message", "image": "", "badge": "" },
+    { "id": "tw-20", "category": "Twitch", "name": "Carte Twitch 20$", "price": 110, "desc": "Code envoyé par message", "image": "", "badge": "" },
+    { "id": "tw-25", "category": "Twitch", "name": "Carte Twitch 25$", "price": 130, "desc": "Code envoyé par message", "image": "", "badge": "" },
+    { "id": "tw-30", "category": "Twitch", "name": "Carte Twitch 30$", "price": 150, "desc": "Code envoyé par message", "image": "", "badge": "" },
+    { "id": "tw-50", "category": "Twitch", "name": "Carte Twitch 50$", "price": 230, "desc": "Code envoyé par message", "image": "", "badge": "" },
+    { "id": "tw-100", "category": "Twitch", "name": "Carte Twitch 100$", "price": 430, "desc": "Code envoyé par message", "image": "", "badge": "" },
+    { "id": "st-15", "category": "Streaming", "name": "Carte Streaming 15$ – USA", "price": 90, "desc": "Carte streaming région USA 🇺🇸", "image": "", "badge": "" },
+    { "id": "st-20", "category": "Streaming", "name": "Carte Streaming 20$ – USA", "price": 110, "desc": "Carte streaming région USA 🇺🇸", "image": "", "badge": "" },
+    { "id": "ps5-gta6", "category": "Comptes PS5", "name": "Compte partagé PS5 : GTA VI + 5 jeux mystère", "price": 100, "desc": "Compte partagé (pas à ton nom), utilisé par plusieurs joueurs. PS5 uniquement.", "image": "", "badge": "Nouveau" }
+  ]
+}
